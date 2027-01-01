@@ -15,5 +15,10 @@ LarryE135's MIT-licensed projects:
 Both upstream projects are MIT licensed. The original copyright and license
 text belong to their respective authors.
 
+  * dsh-task-anchor — https://github.com/7starsseeker/dsh-task-anchor
+      (Apache-2.0)
+      - the contract / interjection-anchor / turn-stopping guard design ported
+        to Pi in extensions/task-anchor.ts
+
 The DSH-specific runtime (PtcToolRegistry / ptcRuntime / hybrid tool layout)
 is NOT included here; it cannot be ported to Pi.
