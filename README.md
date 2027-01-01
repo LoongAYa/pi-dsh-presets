@@ -14,6 +14,7 @@ Pi（[pi-coding-agent](https://github.com/earendil-works/pi-coding-agent)）插�
 | 行为纪律（lean-v3.5 规则 1-9） | ✅ 可选注入（`PI_DSH_RULES=1`） |
 | `fl-bash`（Win7 打补丁） | ✅ `scripts/setup-flbash.js` |
 | 前缀缓存稳定 | ✅ 只改新工具结果，不动 system prompt |
+| `dsh-task-anchor`（插话锚点） | ✅ `extensions/task-anchor.ts` |
 
 ## 安装
 
@@ -28,6 +29,31 @@ cp extensions/dsh-presets.ts ~/.pi/agent/extensions/
 # 3. 可选：Win7 上安装 fl-bash 并设置 shellPath
 node scripts/setup-flbash.js --dir <安装目录> --settings <settings.json>
 ```
+
+## task-anchor（插话锚点）
+
+来源：[7starsseeker/dsh-task-anchor](https://github.com/7starsseeker/dsh-task-anchor)（Apache-2.0）。
+
+Pi 的“引导 / steering”里，用户中途插话会和开场提示同权重地到达模型，容易把正在做的任务顶掉。
+`extensions/task-anchor.ts` 补三件事：
+
+1. **契约**：静态 system prompt 段（`before_agent_start` 的 `sections`，只加一次，不动缓存前缀）。
+   中途消息是新输入、不是自动替换：先分类（附加约束 / 纠正当前步骤 / 提问 / 新任务 / 明确改或取消），
+   再行动；不要静默丢弃未完成的工作。
+2. **锚点**：`input` 事件带 `streamingBehavior`（steer/followUp）时，用 `pi.sendMessage(..., {deliverAs:"steer"})`
+   紧跟插话送一条 `## Interjection during this turn`：你正在做什么 + 请分类 + 继续或说明剩余。
+3. **守卫**：`agent_before_settle` 时，如果本轮收到过中途消息、调用过工具、最后一句不是问句，
+   就 steer 一条 `[task-anchor]` 提醒并 `continue: true`（每会话最多 `PI_TASK_ANCHOR_MAX_NUDGES` 次，默认 6）。
+
+与 DSH 的差异：DSH 用 todo 列表判断“还有未完成工作”，Pi 没有 todo 工具，改用“本轮调用过工具 + 进度快照”。
+
+| 变量 | 默认 | 作用 |
+|---|---|---|
+| `PI_TASK_ANCHOR` | `1` | 总开关，`0` 关闭 |
+| `PI_TASK_ANCHOR_CONTRACT` | `1` | 是否注入契约段 |
+| `PI_TASK_ANCHOR_GUARD` | `1` | 是否启用回合结束守卫 |
+| `PI_TASK_ANCHOR_MAX_NUDGES` | `6` | 每会话最多提醒次数 |
+| `PI_TASK_ANCHOR_SKIP_ASKING` | `1` | 最后一句是问句时跳过守卫 |
 
 ## 环境变量
 
