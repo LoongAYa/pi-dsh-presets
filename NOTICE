@@ -1,0 +1,19 @@
+pi-dsh-presets
+================
+
+This project is a Pi (pi-coding-agent) port of ideas and code patterns from
+LarryE135's MIT-licensed projects:
+
+  * dsh-flash-presets — https://github.com/LarryE135/dsh-flash-presets
+      - tool-output trimming values (threshold 8192 / head 4096 / tail 1024)
+      - R2b dynamic error-correction hints
+      - lean-v3.5 behaviour-discipline rules 1-9
+  * fl-bash — https://github.com/LarryE135/fl-bash
+      - the shell binary that scripts/setup-flbash.js installs and patches
+        for Windows 7 (GetSystemTimePreciseAsFileTime -> GetSystemTimeAsFileTime)
+
+Both upstream projects are MIT licensed. The original copyright and license
+text belong to their respective authors.
+
+The DSH-specific runtime (PtcToolRegistry / ptcRuntime / hybrid tool layout)
+is NOT included here; it cannot be ported to Pi.
