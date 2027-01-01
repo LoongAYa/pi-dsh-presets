@@ -1,0 +1,24 @@
+{
+  "name": "pi-dsh-presets",
+  "version": "0.1.0",
+  "description": "Pi port of dsh-flash-presets ideas: tool-output trimming, R2b dynamic error hints, PTC/codemode discipline, Win7 fl-bash setup.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi", "pi-coding-agent", "pi-extension", "dsh-flash-presets", "fl-bash", "token-efficiency"],
+  "files": [
+    "extensions",
+    "scripts",
+    "stubs",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "scripts": {
+    "setup:flbash": "node scripts/setup-flbash.js",
+    "test": "node --test test/"
+  }
+}
