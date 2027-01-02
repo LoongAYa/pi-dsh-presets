@@ -55,6 +55,17 @@ Pi 的“引导 / steering”里，用户中途插话会和开场提示同权重
 | `PI_TASK_ANCHOR_MAX_NUDGES` | `6` | 每会话最多提醒次数 |
 | `PI_TASK_ANCHOR_SKIP_ASKING` | `1` | 最后一句是问句时跳过守卫 |
 
+## flbash-shell（强制 bash 走 fl-bash）
+
+Pi Web 不应用 `settings.json` 的 `shellPath`（工具集也不是从那里取的），所以用
+`extensions/flbash-shell.ts` 直接覆盖内置 `bash` 工具：
+
+- 用 Pi 自己的 `createBashToolDefinition(cwd, { operations })` + `createLocalBashOperations({ shellPath })`；
+- 工具名、描述、参数、返回形状与内置完全一致 → system prompt / 缓存前缀不变；
+- 找不到 fl-bash 时自动不生效（不报错）。
+
+路径可用 `PI_FLBASH_SHELL` 覆盖，默认 `D:\PiAgent\bin\fl-bash\flash-sh.exe`。
+
 ## 环境变量
 
 | 变量 | 默认 | 作用 |
